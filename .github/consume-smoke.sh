@@ -29,7 +29,7 @@ channels = ["file://$CHANNEL", "https://conda.modular.com/max-nightly", "conda-f
 platforms = ["$PLATFORM"]
 
 [dependencies]
-mojo = "==1.3.0.dev2026112605"
+mojo = "==1.3.0.dev2026120205"
 json_mlake = "*"
 TOML
 
