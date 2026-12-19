@@ -562,7 +562,8 @@ def _pattern_program(pattern: String) raises -> Regex:
 
     var wrapped = "(" + body + ")"
     if not anchored_start:
-        wrapped = "(\\s|\\S)*" + wrapped
+        var unanchored = "(\\s|\\S)*" + wrapped
+        wrapped = unanchored^
     if not anchored_end:
         wrapped = wrapped + "(\\s|\\S)*"
     return Regex.compile(wrapped)
