@@ -3,12 +3,12 @@ authors = ["ehsanmok <ehsanmok@users.noreply.github.com>"]
 channels = ["https://conda.modular.com/max", "conda-forge"]
 name = "json"
 platforms = ["linux-64", "osx-arm64"]
-version = "0.6.3"
+version = "0.6.4"
 preview = ["pixi-build"]
 
 [package]
 name = "json_mlake"
-version = "0.6.3"
+version = "0.6.4"
 
 [package.build]
 # Lower bound only, deliberately — upstream's fix, which supersedes the
@@ -102,7 +102,7 @@ max-core = "==26.8.0"
 [feature.fuzz.dependencies]
 # magmalake's packaging of mozz, on the same Mojo release as this package:
 # upstream mozz v0.2.2 does not compile on it. The module is still `mozz`.
-mozz_mlake = { git = "https://github.com/magmalake/mozz_mlake.git", rev = "7cf82616d28fd9e60bc5ca95b93355cbd270fbaf" }
+mozz_mlake = { git = "https://github.com/magmalake/mozz_mlake.git", rev = "cf1b6831a2b128fed798215ce691ef8cb63d59e0" }
 
 [environments]
 # `default` is deliberately what a consumer of the published package

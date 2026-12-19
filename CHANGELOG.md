@@ -5,6 +5,12 @@ Changes this distribution makes on top of
 
 ## Unreleased
 
+## 0.6.4 - 2026-12-19
+
+### Changed
+
+- Pins mozz_mlake 0.2.7.
+
 ## 0.6.3 - 2026-12-02
 
 ### Changed
