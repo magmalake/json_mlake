@@ -71,7 +71,7 @@ jobs:
           pixi exec rattler-build build \
             --recipe recipe.yaml \
             --output-dir ./out \
-            -c https://conda.modular.com/max-nightly \
+            -c https://conda.modular.com/max \
             -c conda-forge
 
       # rattler-build writes a usable channel (per-subdir repodata.json beside

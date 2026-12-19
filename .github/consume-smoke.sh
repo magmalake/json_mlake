@@ -25,11 +25,11 @@ cd "$WORK"
 cat > pixi.toml <<TOML
 [workspace]
 name = "consume-smoke"
-channels = ["file://$CHANNEL", "https://conda.modular.com/max-nightly", "conda-forge"]
+channels = ["file://$CHANNEL", "https://conda.modular.com/max", "conda-forge"]
 platforms = ["$PLATFORM"]
 
 [dependencies]
-mojo = "==1.3.0.dev2026120205"
+mojo = "==1.3.0"
 json_mlake = "*"
 TOML
 
