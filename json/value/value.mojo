@@ -2059,7 +2059,7 @@ def _num_hash(n: _Num) -> UInt64:
     if n.kind == OWNED_INT:
         return _mix(2, bitcast[DType.uint64](n.int_val))
     if n.kind == OWNED_UINT:
-        if n.uint_val <= UInt64(Int64.MAX):
+        if n.uint_val <= UInt64(Int64.max):
             return _mix(2, n.uint_val)
         return _mix(3, n.uint_val)
     var f = n.float_val

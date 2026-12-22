@@ -348,7 +348,7 @@ struct JsonWriter(Movable):
         var bits = bitcast[DType.uint64](v)
         if (bits >> 63) != 0:
             self._put(UInt8(0x2D))
-        var magnitude = bitcast[DType.float64](bits & (UInt64.MAX >> 1))
+        var magnitude = bitcast[DType.float64](bits & (UInt64.max >> 1))
 
         if magnitude == 0.0:
             self._put(UInt8(0x30))

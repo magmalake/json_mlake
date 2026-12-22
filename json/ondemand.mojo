@@ -792,7 +792,7 @@ def _all_digits(b: Span[UInt8, _], s: Int, e: Int) -> Bool:
 def _digits_value(b: Span[UInt8, _], s: Int, e: Int) -> Int:
     """A decimal index; one too long to hold is past any array's end."""
     if e - s > 18:
-        return Int.MAX
+        return Int.max
     var v = 0
     for k in range(s, e):
         v = v * 10 + Int(b[k]) - ord("0")
