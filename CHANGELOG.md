@@ -5,6 +5,8 @@ Changes this distribution makes on top of
 
 ## Unreleased
 
+## 0.6.5 - 2026-12-25
+
 ## 0.6.4 - 2026-12-19
 
 ### Changed
