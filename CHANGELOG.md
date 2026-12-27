@@ -5,6 +5,12 @@ Changes this distribution makes on top of
 
 ## Unreleased
 
+## 0.6.6 - 2026-12-26
+
+### Changed
+
+- Calls C through the [`libc`](https://github.com/magmalake/libc.mojo) package, so json can share a program with other libraries that call the same functions. An environment that takes json from git needs `libc` too.
+
 ## 0.6.5 - 2026-12-25
 
 ## 0.6.4 - 2026-12-19

@@ -55,7 +55,8 @@ from std.collections.string._parsing_numbers.parsing_floats import (
     can_use_clinger_fast_path,
     clinger_fast_path,
 )
-from std.ffi import external_call
+import libc
+from std.ffi import c_char, CStringSpan
 from std.memory import unsafe_memcpy
 from std.utils.numerics import isinf
 
@@ -130,13 +131,15 @@ def _strtod(bytes: Span[UInt8, _], start: Int, end: Int) -> Float64:
             count=n,
         )
         buffer[n] = 0
-        return external_call["strtod", Float64](buffer.unsafe_ptr(), Int(0))
+        return libc.strtod(
+            CStringSpan(
+                unsafe_from_ptr=buffer.unsafe_ptr()
+                .unsafe_bitcast[c_char]()
+                .as_imm()
+            )
+        )
     var text = String(unsafe_from_utf8=bytes[start:end])
-    # `as_c_string_span` is what appends the nul terminator `strtod` needs.
-    # Its `.ptr()` does not compile on Mojo 1.2 ("recursive reference to
-    # declaration 'CStringSpan.ptr'"), so read the bytes through the string.
-    _ = text.as_c_string_span()
-    return external_call["strtod", Float64](text.unsafe_ptr(), Int(0))
+    return libc.strtod(text.as_c_string_span())
 
 
 def _to_float(
