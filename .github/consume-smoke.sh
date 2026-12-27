@@ -25,12 +25,17 @@ cd "$WORK"
 cat > pixi.toml <<TOML
 [workspace]
 name = "consume-smoke"
+# Git dependencies are source dependencies, which pixi gates behind this.
+preview = ["pixi-build"]
 channels = ["file://$CHANNEL", "https://conda.modular.com/max", "conda-forge"]
 platforms = ["$PLATFORM"]
 
 [dependencies]
 mojo = "==1.3.0"
 json_mlake = "*"
+# json calls C through libc, which is on none of these channels, so a consumer
+# of the git package declares it too.
+libc = { git = "https://github.com/magmalake/libc.mojo", rev = "b45deb4b678e0a38c4a07da2bac9bcc454733395" }
 TOML
 
 cat > smoke.mojo <<'MOJO'
